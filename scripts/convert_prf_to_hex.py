@@ -28,9 +28,11 @@ for line in fh.readlines():
         sys.stdout.write(line)
         continue
 
-    color_bytes = struct.pack(">l", int(m.group(2)))
+    color_str = m.group(2)
+    color_bytes = struct.pack(">l", int(color_str))
     hexcode = "0x{:02x}{:02x}{:02x}".format(*color_bytes[1:])
+    padding = " " * (len(color_str) - len(hexcode))
 
-    sys.stdout.write(pat_color.sub(f'\1{hexcode}'), line, 1)
+    sys.stdout.write(pat_color.sub(f'\\g<1>{hexcode}{padding}', line, 1))
 fh.close()
     
