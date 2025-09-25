@@ -14,31 +14,31 @@ EditorCodeBlockDividers=Btrue
 Editorhighlight-caret-row-boolean=Btrue
 EditorRightTextLineVisible=Btrue
 EditorRightTextLimitLineWidth=I1
-ColorsText=C-1
-ColorsBackground=C-15066598
-Colors_M_Keywords=C-1208813
-Colors_M_Comments=C-14114579
-Colors_M_Strings=C-16724992
-Colors_M_UnterminatedStrings=C-4210944
-Colors_M_SystemCommands=C-7123493
-Colors_M_Errors=C-45747
-Colors_HTML_HTMLLinks=C-10592257
-Colors_M_Warnings=C-27648
-ColorsMLintAutoFixBackground=C-9223357
-Editor.VariableHighlighting.Color=C-11184786
-Editor.NonlocalVariableHighlighting.TextColor=C-16735351
-Editorhighlight-lines=C-14408662
-Editorhighlight-caret-row-boolean-color=C-12632257
-EditorRightTextLimitLineColor=C-5723992
+ColorsText=C0xFFFFFF
+ColorsBackground=C0x1A1A1A 
+Colors_M_Keywords=C0xED8E13
+Colors_M_Comments=C0x28A0ED 
+Colors_M_Strings=C0x00CC00 
+Colors_M_UnterminatedStrings=C0xBFBF00
+Colors_M_SystemCommands=C0x934DDB
+Colors_M_Errors=C0xFF4D4D
+Colors_HTML_HTMLLinks=C0x5E5FFF 
+Colors_M_Warnings=C0xFF9400
+ColorsMLintAutoFixBackground=C0x734343
+Editor.VariableHighlighting.Color=C0x55556E 
+Editor.NonlocalVariableHighlighting.TextColor=C0x00A389 
+Editorhighlight-lines=C0x24242A 
+Editorhighlight-caret-row-boolean-color=C0x3F3F3F 
+EditorRightTextLimitLineColor=C0xA8A8A8
 # TLC
-Editor.Language.TLC.Color.Colors_M_Keywords=C-16735351
+Editor.Language.TLC.Color.Colors_M_Keywords=C0x00A389 
 # C/C++
-Editor.Language.C.Color.preprocessor=C-16735351
+Editor.Language.C.Color.preprocessor=C0x00A389 
 # VHDL
-Editor.Language.VHDL.Color.operator=C-16735351
+Editor.Language.VHDL.Color.operator=C0x00A389 
 # Verilog
-Editor.Language.Verilog.Color.operator=C-16735351
+Editor.Language.Verilog.Color.operator=C0x00A389 
 # XML
-Editor.Language.XML.Color.operator=C-1710454
-Editor.Language.XML.Color.doctype=C-6578958
-Editor.Language.XML.Color.pi-content=C-9868801
+Editor.Language.XML.Color.operator=C0xE5E68A
+Editor.Language.XML.Color.doctype=C0x9B9CF2
+Editor.Language.XML.Color.pi-content=C0x6969FF
