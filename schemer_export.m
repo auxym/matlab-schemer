@@ -143,7 +143,7 @@
 function varargout = schemer_export(fname, flag_mode)
 
 % ------------------------ Parameters -------------------------------------
-SCHEMER_VERSION = 'v1.4.0';
+SCHEMER_VERSION = 'v1.5.0';
 SCHEMER_URLGIT  = 'https://github.com/scottclowe/matlab-schemer';
 SCHEMER_URLFEX  = 'https://www.mathworks.com/matlabcentral/fileexchange/53862-matlab-schemer';
 DEFOUTNAME      = 'ColorSchemeForMATLAB.prf';
@@ -516,7 +516,7 @@ for iPanel=1:numel(names_color_main)
         % Check the name of this preference
         nm = names_color_main{iPanel}{iPref};
         % Write its colour value to the output file
-        fprintf(fid, '%s=C%d\n', nm, colors_main{iPanel}(iPref));
+        fprint_color(fid, nm, colors_main{iPanel}(iPref));
     end
 end
 
@@ -545,7 +545,7 @@ for iPref=1:size(names_color_versioned, 1)
         continue;
     end
     % Otherwise, we write its colour value to the output file
-    fprintf(fid, '%s=C%d\n', nm, prf.getRGB);
+    fprint_color(fid, nm, prf.getRGB);
     % And we add the values to the list to output
     onames_versioned{end+1} = nm;
     cprefs_versioned{end+1} = prf;
@@ -577,7 +577,7 @@ if inc_otherlangs
             % Get the name for the color setting we are interested in
             nm = names_color_otherlangs{iPanel}{iPref};
             % Write its colour value to the output file
-            fprintf(fid, '%s=C%d\n', nm, panel_colors(iPref));
+            fprint_color(fid, nm, panel_colors(iPref));
         end
         % Remember the prefences so we can return them
         onames_langs = [onames_langs; names_color_otherlangs{iPanel}];
@@ -606,7 +606,7 @@ if inc_otherlangs
             % Get the name for the color setting we are interested in
             nm = names_color_vrml{iPref};
             % Write its colour value to the output file
-            fprintf(fid, '%s=C%d\n', nm, panel_colors(iPref));
+            fprint_color(fid, nm, panel_colors(iPref))
         end
         % Remember the prefences so we can return them
         onames_langs = [onames_langs; names_color_otherlangs{iPanel}];
@@ -674,4 +674,14 @@ function [prefs, colors] = fetch_colors(names)
         % Turn this into an integer colour value
         colors(iName) = prefs{iName}.getRGB;
     end
+end
+
+
+function fprint_color(fid, name, rgb_value)
+    % Write a color value, formatted in hexadecimal, to the .prf file
+
+    % Mask out the first byte which is the alpha channel, not needed
+    % and it is always FF.
+    color_masked = bitand(int32(rgb_value), int32(0x00FFFFFF));
+    fprintf(fid, '%s=C0x%06X\n', name, color_masked);
 end
