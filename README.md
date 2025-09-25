@@ -113,21 +113,18 @@ refer to the annotated screenshot,
 
 ![Annotated screenshot](develop/annotated_default.png)
 
-The values for each colour in the .prf stylesheet must be recorded as single
-RGB integers, with each colour channel in 8-bit (0-255), R as big endian,
-and a opaque alpha channel. Because the format for RGB colours in Java allows
-for an alpha channel and the integers are signed, all the colours you record
-in your .prf file should be negative, spanning the range
-`-16777216` (black, `[0,0,0]`) to `-1` (white, `[255,255,255]`).
+As of MATLAB Schemer v1.5.0, the values for each colour in the .prf
+stylesheet may be recorded as a standard hexadecimal RGB color in the
+format `C0xRRGGBB` where `RR`, `GG`, `BB` are hexadecimal values in the
+range `00` to `FF`. For example, `C0xFFFFFF` for white, `C0x000000` for
+black or `C0x00FF00` for green.
 
-The text file for your pre-existing theme will typically specify its colous in
-hexadecimal format, or in terms of R, G, B values. You will need
-to convert the colours from this format into the format which MATLAB preference
-files use to specify colours instead.
-The Schemer package comes with a utility function
-[develop/color2javaRGBint.m](develop/color2javaRGBint.m)
-to help make this easier. See the `color2javaRGBint` documentation for more
-details.
+Alternatively, the "legacy" colour format used in previous versions of
+MATLAB Schemer is still supported. This format consists of expressing the
+6-digit RGB colour code as a 32-bit signed integer literal, optionally
+including an unused dalpha channel of `FF` in the highest byte position,
+resulting in a negative integer value. For example, the hex color code
+`C0x002b36` would be expressed as `C-16766154` in the legacy format.
 
 
 ### Setting colours for additional languages

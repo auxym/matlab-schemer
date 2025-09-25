@@ -112,7 +112,7 @@
 function varargout = schemer_import(fname, inc_bools)
 
 % ------------------------ Parameters -------------------------------------
-SCHEMER_VERSION = 'v1.4.0';
+SCHEMER_VERSION = 'v1.5.0';
 
 % ------------------------ Input handling ---------------------------------
 % ------------------------ Default inputs ---------------------------------
@@ -572,7 +572,11 @@ while ~feof(fid)
 
     elseif ismember(n.name, names_color(:, 1))
         % Deal with colour type (final type to consider)
-        if ~strcmpi('C', n.pref(1))
+        if strcmpi(n.pref(1:3), 'C0x')
+            rgb = hex2dec(n.pref(2:end));
+        elseif strcmpi('C', n.pref(1))
+            rgb = str2double(n.pref(2:end));
+        else
             warning('Bad color for %s: %s', n.name, n.pref);
             continue;
         end
@@ -581,7 +585,7 @@ while ~feof(fid)
         previousVal = ...
             com.mathworks.services.Prefs.getColorPref(names_color{idx, 1});
         % Set the colour to the target value
-        rgb = str2double(n.pref(2:end));
+
         jc = java.awt.Color(rgb);
         com.mathworks.services.Prefs.setColorPref(n.name, jc);
         com.mathworks.services.ColorPrefs.notifyColorListeners(n.name);
